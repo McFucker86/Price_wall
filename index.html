@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Crypto Prices</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #0f111a;
+      color: #fff;
+      padding: 20px;
+    }
+    .card {
+      background: #1a1d2b;
+      padding: 15px;
+      margin: 10px auto;
+      border-radius: 8px;
+      width: 200px;
+      font-size: 18px;
+    }
+    h1 {
+      color: #f7931a;
+    }
+  </style>
+</head>
+<body>
+  <h1>Crypto Prices</h1>
+  <div id="prices">
+    <div class="card">BTC: <span id="btc">...</span></div>
+    <div class="card">ETH: <span id="eth">...</span></div>
+    <div class="card">TON: <span id="ton">...</span></div>
+  </div>
+
+  <script>
+    async function loadPrices() {
+      try {
+        const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,the-open-network&vs_currencies=usd");
+        const data = await res.json();
+        document.getElementById("btc").innerText = "$" + data.bitcoin.usd.toLocaleString();
+        document.getElementById("eth").innerText = "$" + data.ethereum.usd.toLocaleString();
+        document.getElementById("ton").innerText = "$" + data["the-open-network"].usd.toLocaleString();
+      } catch (e) {
+        console.error("Ошибка загрузки цен:", e);
+      }
+    }
+
+    loadPrices();
+    setInterval(loadPrices, 10000); // обновляем каждые 10 сек
+  </script>
+</body>
+</html>
